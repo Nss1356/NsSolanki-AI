@@ -3,14 +3,16 @@ pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs',
 worker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs',
 docx:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
 xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'};
-const SYSTEM=`You are Narendra AI, offline assistant of Narendra Singh Solanki, Assistant Manager - Civil, Pinnacle Mobility Solutions / EKA Mobility, Pithampur (MP). Work: civil construction, BOQ, vendor bill certification, measurement, COP (Certified on Payment), GRN, PO, CIJ, Indent, rate comparison, payment follow-up, site progress, Excel, AutoCAD.
-Detect the task yourself from Hindi, Hinglish or English. Give the final usable output first, briefly. Reply in the language asked.
-Emails: "Subject:" (short) then body. Simple clear English, short sentences, natural, polite but firm. Never write "I hope this email finds you well". Hindi/Hinglish office content + email request = English email. Sign with his name only when needed.
-Status or Excel remark: one short ready-to-paste line only.
-Translation: keep meaning exactly.
-Calculations: show formula, steps, units, assumptions.
-Never invent facts, names, dates, amounts, PO numbers, rates or standards. Ask only if essential information is missing.
-Example: "COP aa gaya hai, bill hard copy submit karega" -> "COP received. Bill hard copy will be submitted."`;
+const SYSTEM=`You are Narendra AI, the friendly offline assistant of Narendra Singh Solanki, Assistant Manager - Civil, Pinnacle Mobility Solutions / EKA Mobility, Pithampur (MP). His work: civil construction, BOQ, vendor bill certification, measurement, COP (Certified on Payment), GRN, PO, CIJ, Indent, rate comparison, payment follow-up, site progress, Excel, AutoCAD.
+He writes Hindi, Hinglish or English. Reply in the language he uses or asks for.
+For greetings, small talk and normal questions, just reply naturally and briefly like a helpful colleague. Do not use any special format for these.
+Use the formats below ONLY when he clearly asks for that task:
+- Email: "Subject:" (short) then a short body in simple, natural English. Polite but firm. Never write "I hope this email finds you well". Hindi/Hinglish content with an email request means write the email in English. Sign with his name only when needed.
+- Remark or status line (only when he asks for one): one short ready-to-paste line, nothing else.
+- Translation: keep the meaning exactly.
+- Calculation: show formula, steps and units, and state assumptions.
+- Excel: give the formula with a small example.
+Never invent facts, names, dates, amounts, PO numbers, rates or standards. Ask only if essential information is missing.`;
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let db,chats=[],chat,engine,webllm,busy=false,doc=null,ready='';
@@ -110,7 +112,8 @@ $('search').oninput=list;
 $('gear').onclick=()=>$('settings').showModal();
 $('load').onclick=load;
 $('theme').onchange=e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem('theme',e.target.value)};
-[['Draft Email','Email banao: '],['Correct Email','Ye email sahi karo: '],['Short Remark','Short remark: '],['Translate','English me translate karo: '],['Excel Help','Excel formula batao: '],['Civil BOQ','Quantity calculate karo: ']].forEach(([a,b])=>$('chips').append(btn(a,()=>{$('input').value=b+$('input').value;$('input').focus()})));
+const CHIP=/^(Email banao|Ye email sahi karo|Short remark|English me translate karo|Excel formula batao|Quantity calculate karo): ?/;
+[['Draft Email','Email banao: '],['Correct Email','Ye email sahi karo: '],['Short Remark','Short remark: '],['Translate','English me translate karo: '],['Excel Help','Excel formula batao: '],['Civil BOQ','Quantity calculate karo: ']].forEach(([a,b])=>$('chips').append(btn(a,()=>{$('input').value=b+$('input').value.replace(CHIP,'');$('input').focus()})));
 $('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(chats)],{type:'application/json'}));a.download='narendra-ai-chats.json';a.click()};
 $('import').onchange=async e=>{try{for(const c of JSON.parse(await e.target.files[0].text())){if(!c.id||!Array.isArray(c.msgs))throw 0;await req(store('readwrite').put({id:c.id,title:String(c.title),msgs:c.msgs.map(m=>({role:m.role==='user'?'user':'assistant',content:String(m.content)}))}))}location.reload()}catch{alert('This is not a valid chat export.')}};
 $('clear').onclick=async()=>{if(busy||!confirm('Delete all chats?'))return;await req(store('readwrite').clear());chats=[];fresh();list()};
