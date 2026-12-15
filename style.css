@@ -1,0 +1,21 @@
+:root{--bg:#eef1f3;--card:#fff;--ink:#14222e;--blue:#173f5f;--amber:#f2a900;--line:#c9d2d9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a23;--card:#182733;--ink:#e6edf2;--line:#304352;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1a23;--card:#182733;--ink:#e6edf2;--line:#304352;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans Devanagari",sans-serif}
+header{display:flex;gap:10px;align-items:center;background:#173f5f;color:#fff;border-bottom:4px solid var(--amber);padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+header div{flex:1}header small{display:block;font-size:12px}header img{width:32px}header button{background:none;border:0;color:#fff;font-size:22px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+main{flex:1;overflow:auto;padding:12px;width:100%;max-width:760px;margin:auto}
+.msg{margin:0 0 14px}.msg>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{margin-left:14%}.user>div{border-right:4px solid var(--amber)}
+.msg nav button{font-size:12px;padding:2px 8px;margin:4px 4px 0 0}
+pre{background:var(--bg);padding:8px;overflow:auto}table{border-collapse:collapse}td{border:1px solid var(--line);padding:3px 8px}
+footer{padding:6px 8px calc(8px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:auto}
+#chips{display:flex;gap:6px;overflow:auto;margin-bottom:6px}#chips button{white-space:nowrap;font-size:13px;border-radius:20px}
+.row{display:flex;gap:6px;align-items:flex-end}textarea{flex:1;resize:none;max-height:140px;min-width:0}.attach{padding:8px}
+#send{background:var(--blue);color:#fff}
+aside{position:fixed;z-index:2;inset:60px 20% 0 0;max-width:320px;background:var(--card);border-right:1px solid var(--line);padding:10px;overflow:auto}
+aside input,aside>button{width:100%;margin-bottom:8px}ul{list-style:none;padding:0}li{display:flex;gap:4px;margin:4px 0}li button:first-child{flex:1;text-align:left;overflow:hidden}
+dialog{width:min(92vw,460px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+dialog label,dialog>button,progress{display:block;width:100%;margin:8px 0}dialog select,dialog input{width:100%}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f5f"><title>Narendra AI</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><button id="menu" aria-label="Chats">☰</button><img src="icon-192.png" alt=""><div><b>Narendra AI</b><small id="status">Model not loaded</small></div><button id="gear" aria-label="Settings">⚙</button></header>
+<div id="update" hidden>New version ready. <button id="reload">Update</button></div>
+<aside id="side" hidden><button id="new">New chat</button><input id="search" placeholder="Search chats"><ul id="list"></ul></aside>
+<dialog id="settings"><h3>Settings</h3>
+<label>Model<select id="model"></select></label><button id="load">Download / load model</button><progress id="bar" max="1" value="0"></progress><p id="info"></p>
+<label>Theme<select id="theme"><option value="">Phone default</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<button id="export">Export chats</button><label>Import chats<input type="file" id="import" accept=".json"></label>
+<button id="clear">Clear all chats</button><button id="delModel">Delete downloaded model</button><button id="reset">Reset app</button>
+<p>Chats and files stay on this phone. Internet is used only to download the app and model. Allow 2–4 GB free storage. Clearing browser data deletes everything.</p>
+<form method="dialog"><button>Close</button></form></dialog>
+<main id="chat"></main>
+<footer><div id="chips"></div><div id="doc" hidden></div>
+<div class="row"><label class="attach" aria-label="Attach file">📎<input type="file" id="file" accept=".txt,.csv,.pdf,.docx,.xlsx" hidden></label>
+<textarea id="input" rows="1" placeholder="Hindi, Hinglish ya English me likhiye"></textarea><button id="send">Send</button></div></footer>
+<script type="module" src="app.js"></script></body></html>
